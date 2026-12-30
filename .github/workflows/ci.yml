@@ -6,7 +6,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        product: [thunderbird-latest-ssl, thunderbird-esr-latest-ssl]
+        product: [thunderbird-latest-ssl, thunderbird-esr-latest-ssl, "https://archive.mozilla.org/pub/thunderbird/releases/140.0esr/linux-x86_64/en-US/thunderbird-140.0esr.tar.xz"]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v4
@@ -20,7 +20,7 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.product }}
+          name: run-${{ strategy.job-index }}
           path: |
             dist/*.xpi
             work/*.png

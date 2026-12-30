@@ -6,7 +6,7 @@
   "author": "Automatio",
   "homepage_url": "https://automatio.ai",
   "browser_specific_settings": {
-    "gecko": { "id": "mail@automatio.ai", "strict_min_version": "128.0" }
+    "gecko": { "id": "mail@automatio.ai", "strict_min_version": "140.0" }
   },
   "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
   "message_display_action": {

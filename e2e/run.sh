@@ -5,7 +5,11 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 product=${1:-thunderbird-latest-ssl}
 mkdir -p work/profile/extensions work/ext
-curl -fsSL "https://download.mozilla.org/?product=$product&os=linux64&lang=en-US" -o work/tb.tar.xz
+case $product in
+  https://*) url=$product ;;
+  *) url="https://download.mozilla.org/?product=$product&os=linux64&lang=en-US" ;;
+esac
+curl -fsSL "$url" -o work/tb.tar.xz
 tar -xf work/tb.tar.xz -C work
 cp -r addon/. work/ext/
 cp e2e/e2e.js work/ext/
