@@ -1,0 +1,27 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  thunderbird:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        product: [thunderbird-latest-ssl, thunderbird-esr-latest-ssl]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update && sudo apt-get install -y xvfb imagemagick libdbus-glib-1-2
+      - run: node --test test/*.test.mjs
+      - run: ./build.sh
+      - run: npx --yes addons-linter@7 dist/automatio-mail.xpi || true
+      - run: timeout 400 e2e/run.sh ${{ matrix.product }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.product }}
+          path: |
+            dist/*.xpi
+            work/*.png
+            work/tb.log

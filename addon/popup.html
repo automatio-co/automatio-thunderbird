@@ -1,0 +1,19 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Automatio</title>
+<link rel="stylesheet" href="style.css">
+<main class="popup">
+  <p class="note">A button sends the open message (sender, subject, text) to Automatio. Attachments are not sent.</p>
+  <button data-ask="summary">Summarize this message</button>
+  <button data-ask="actions">What does it ask of me?</button>
+  <button data-ask="reply">Draft a reply</button>
+  <textarea id="question" rows="2" placeholder="Or ask about this message"></textarea>
+  <button id="ask">Ask</button>
+  <p id="state" role="status"></p>
+  <pre id="result" hidden></pre>
+  <div class="row">
+    <button id="copy" hidden>Copy</button>
+    <button id="use" hidden>Open as reply</button>
+  </div>
+</main>
+<script type="module" src="popup.js"></script>

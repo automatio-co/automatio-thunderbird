@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Automatio for mail",
+  "version": "1.0.0",
+  "description": "Summarize the message you are reading, list what it asks of you, or draft a reply with the Automatio AI agent.",
+  "author": "Automatio",
+  "homepage_url": "https://automatio.ai",
+  "browser_specific_settings": {
+    "gecko": { "id": "mail@automatio.ai", "strict_min_version": "128.0" }
+  },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "message_display_action": {
+    "default_title": "Automatio",
+    "default_popup": "popup.html",
+    "default_icon": "icons/32.png"
+  },
+  "options_ui": { "page": "options.html" },
+  "permissions": ["messagesRead", "compose", "storage"],
+  "host_permissions": ["https://automatio.ai/*"]
+}

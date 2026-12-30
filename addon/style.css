@@ -1,0 +1,10 @@
+:root { color-scheme: light dark; }
+body { margin: 0; font: message-box; }
+main { padding: 12px; max-width: 34em; }
+main.popup { width: 24em; display: flex; flex-direction: column; gap: 6px; }
+h1 { font-size: 1.3em; }
+p { margin: 4px 0; }
+textarea, input { font: inherit; box-sizing: border-box; width: 100%; }
+pre { font: inherit; white-space: pre-wrap; word-break: break-word; max-height: 18em; overflow: auto; margin: 0; border: 1px solid GrayText; border-radius: 4px; padding: 8px; }
+.note { opacity: 0.75; font-size: 0.9em; }
+.row { display: flex; gap: 6px; }

@@ -1,0 +1,18 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Automatio</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <h1>Automatio</h1>
+  <p>Paste an API key. Make one at
+    <a href="https://automatio.ai/integrations?tab=api-keys">automatio.ai/integrations</a>.
+    Tasks use your Automatio credits.</p>
+  <form>
+    <input id="key" type="password" autocomplete="off" placeholder="aut_...">
+    <button>Save</button>
+  </form>
+  <p id="state" role="status"></p>
+  <p class="note">The key is stored in this Thunderbird profile and sent only to automatio.ai.
+    <a href="https://automatio.ai/privacy">Privacy policy</a></p>
+</main>
+<script type="module" src="options.js"></script>
