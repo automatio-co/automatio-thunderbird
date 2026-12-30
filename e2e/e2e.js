@@ -37,6 +37,7 @@ async function main() {
   await sleep(1000);
   const $ = (selector) => page.document.querySelector(selector);
   for (const ask of ["summary", "reply"]) {
+    $("#result").hidden = true;
     $(`[data-ask=${ask}]`).click();
     await until(ask, () => !$("#result").hidden);
     await report(ask, $("#result").textContent);
