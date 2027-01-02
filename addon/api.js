@@ -6,8 +6,16 @@ const LIMIT = 20000;
 export const ASKS = {
   summary: "Summarize the email below in at most five short lines.",
   actions: "List what the email below asks the reader to do, with any dates. Say so if it asks for nothing.",
-  reply: "Write a reply to the email below. Return only the text of the reply, with no subject line and no notes.",
+  reply: "Write a reply to the email below. Write a line that holds only === TEXT === directly before the reply: what stands above it is not used. Below it comes only the text of the reply, with no subject line and no notes.",
 };
+
+/** An agent can begin with a remark about its work. The line separates that from the text. */
+const LINE = /^[ \t*`]*={3,}[ \t]*TEXT[ \t]*={3,}[ \t*`]*$/im;
+function textOnly(answer) {
+  const line = LINE.exec(answer);
+  if (!line) return answer.trim();
+  return answer.slice(line.index + line[0].length).trim() || answer.slice(0, line.index).trim();
+}
 
 export function buildGoal(ask, mail) {
   const body = mail.body.length > LIMIT ? mail.body.slice(0, LIMIT) + "\n[cut]" : mail.body;
@@ -51,7 +59,7 @@ export async function runTask(key, goal, { base = API, wait = 4000, limit = 6000
   for (;;) {
     await new Promise((resolve) => setTimeout(resolve, wait));
     const task = await call(key, "GET", "/agent/" + encodeURIComponent(jobId), undefined, base);
-    if (task.status === "completed") return task.result || "";
+    if (task.status === "completed") return textOnly(task.result || "");
     if (task.status === "awaiting_input") throw new Error("The agent needs an answer. Open your chats at automatio.ai.");
     if (task.status !== "running") throw new Error(`The task ${task.status}. ${task.result || ""}`);
     if (Date.now() - started > limit) throw new Error("Still running. Look in your chats at automatio.ai.");

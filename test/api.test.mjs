@@ -12,7 +12,7 @@ test("a task is started once and polled until it completes", async () => {
   const seen = [];
   globalThis.fetch = async (url, options) => {
     seen.push([options.method, url, options.redirect]);
-    const body = options.method === "POST" ? { jobId: "j1" } : { status: seen.length < 3 ? "running" : "completed", result: "ok" };
+    const body = options.method === "POST" ? { jobId: "j1" } : { status: seen.length < 3 ? "running" : "completed", result: "I have the facts. Here is the text:\n\n=== TEXT ===\n\nok\n" };
     return new Response(JSON.stringify(body), { status: 200 });
   };
   assert.equal(await runTask("k", "g", { wait: 1 }), "ok");
